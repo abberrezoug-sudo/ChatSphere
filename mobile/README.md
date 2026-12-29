@@ -1,7 +1,7 @@
 # ChatSphere — Frontend Flutter
 
-Interface Flutter de ChatSphere (messagerie sécurisée). Dark mode premium,
-dégradés violet/indigo → cyan.
+Frontend mobile Flutter de ChatSphere : interface sombre, accents violet/cyan,
+boîte de réception et conversations interactives en mode démo.
 
 ## Stack
 - Flutter (stable) + Dart null-safety
@@ -17,17 +17,19 @@ dégradés violet/indigo → cyan.
 lib/
 ├── main.dart                         # branche ThemeData + go_router
 ├── core/
-│   ├── theme/app_theme.dart          # AppColors + AppSizes + AppTheme (ThemeData dark)
-│   ├── router/app_router.dart        # go_router : /splash, /register, /login
+│   ├── theme/app_theme.dart
+│   ├── router/app_router.dart
 │   └── widgets/
-│       ├── app_text_field.dart       # champ réutilisable (label, icône, obscure, validator, suffix)
-│       ├── gradient_button.dart      # bouton pill (gradient OU couleur pleine, isLoading)
-│       └── dashed_border_container.dart # bordure pointillée (bouton "Get Started")
 └── features/
-    ├── splash/presentation/splash_screen.dart  # onboarding + StateProvider isSyncing
-    └── auth/presentation/
-        ├── register_screen.dart      # Create Account (validation Dart)
-        └── login_screen.dart         # placeholder /login
+    ├── splash/presentation/splash_screen.dart
+    ├── auth/presentation/
+    │   ├── register_screen.dart
+    │   └── login_screen.dart
+    └── chat/
+        ├── data/demo_conversations.dart
+        └── presentation/
+            ├── inbox_screen.dart
+            └── chat_screen.dart
 ```
 
 ## Démarrage
@@ -37,9 +39,14 @@ flutter run
 ```
 
 ## Écrans
-- **Splash / Onboarding** (`/splash`) : logo + glow, loader "SYNCING ENCRYPTED
-  NODE..." qui bascule vers le bouton "Get Started" via `isSyncingProvider`.
-- **Create Account** (`/register`) : formulaire scrollable (Full Name, Email,
-  Password, Confirm Password) avec validation, checkbox obligatoire, bouton
-  "Sign Up" dégradé désactivé tant que le formulaire est invalide, boutons
-  sociaux, lien vers `/login`.
+- **Accueil** (`/splash`) : écran de bienvenue avec accès à l'inscription ou
+  à la connexion.
+- **Connexion** (`/login`) : formulaire validé côté client et accès à la démo.
+- **Inscription** (`/register`) : formulaire de création avec validation.
+- **Messages** (`/home`) : recherche, filtres, contacts en ligne et conversations
+  d'exemple.
+- **Conversation** (`/chat/:conversationId`) : historique de démonstration et
+  envoi de messages en mémoire.
+
+Les écrans de messagerie utilisent des données de démonstration en mémoire.
+L'authentification, les messages et les conversations ne sont pas encore reliés à l'API.

@@ -2,6 +2,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
+import '../../features/chat/presentation/chat_screen.dart';
+import '../../features/chat/presentation/inbox_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 
 /// Noms/chemins des routes de l'application.
@@ -11,6 +13,8 @@ class AppRoutes {
   static const String splash = '/splash';
   static const String register = '/register';
   static const String login = '/login';
+  static const String home = '/home';
+  static const String chat = '/chat';
 }
 
 /// Configuration go_router de ChatSphere.
@@ -30,6 +34,16 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.login,
       builder: (context, state) => const LoginScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.home,
+      builder: (context, state) => const InboxScreen(),
+    ),
+    GoRoute(
+      path: '${AppRoutes.chat}/:conversationId',
+      builder: (context, state) => ChatScreen(
+        conversationId: state.pathParameters['conversationId']!,
+      ),
     ),
   ],
 );
